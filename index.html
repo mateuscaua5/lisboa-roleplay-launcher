@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LISBOA ROLEPLAY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Tela de Carregamento -->
+    <div id="telaCarregamento">
+        <div class="caixa-carregamento">
+            <img src="assets/logo.png" alt="Logo" class="logo-carregamento">
+            <h2>LISBOA ROLEPLAY</h2>
+            <p>Verificando atualizações...</p>
+            <div class="barra-fundo">
+                <div id="barraProgresso" class="barra-progresso"></div>
+            </div>
+            <span id="textoProgresso">0%</span>
+        </div>
+    </div>
+
+    <!-- Tela Principal -->
+    <div id="telaPrincipal" class="escondido">
+        <div class="fundo"></div>
+        <div class="sobrepor"></div>
+
+        <div class="container">
+            <!-- Cabeçalho -->
+            <header class="cabecalho">
+                <img src="assets/logo.png" alt="Logo" class="logo">
+                <div class="info-servidor">
+                    <h1>LISBOA ROLEPLAY</h1>
+                    <p class="status-linha">
+                        <span id="pontoStatus" class="ponto verde"></span>
+                        <span id="textoStatus">Online</span> — 
+                        <span id="contagemJogadores">0/512</span> jogadores
+                    </p>
+                </div>
+            </header>
+
+            <!-- Conteúdo Central -->
+            <main class="conteudo">
+                <!-- Acesso Rápido -->
+                <div class="cartao-jogar">
+                    <button id="btnJogar" class="botao-jogar">
+                        <span class="icone">▶</span>
+                        <span>JOGAR AGORA</span>
+                    </button>
+                    <p class="ip-exibido" id="ipExibido">Conectando ao servidor...</p>
+                </div>
+
+                <!-- Opções -->
+                <div class="grade-opcoes">
+                    <button class="botao-opcao" id="btnConfig">
+                        <span class="icone">⚙️</span>
+                        <span>Configurações</span>
+                    </button>
+                    <button class="botao-opcao" id="btnDiscord">
+                        <span class="icone">💬</span>
+                        <span>Discord</span>
+                    </button>
+                    <button class="botao-opcao" id="btnRegras">
+                        <span class="icone">📜</span>
+                        <span>Regras</span>
+                    </button>
+                    <button class="botao-opcao" id="btnSobre">
+                        <span class="icone">ℹ️</span>
+                        <span>Sobre</span>
+                    </button>
+                </div>
+
+                <!-- Notícias / Avisos -->
+                <div class="cartao-informacoes">
+                    <h3>📢 Avisos</h3>
+                    <p>Bem-vindo ao LISBOA ROLEPLAY! Divirta-se e respeite as regras.</p>
+                    <small>Última atualização: 16/12/2026</small>
+                </div>
+            </main>
+
+            <!-- Rodapé -->
+            <footer class="rodape">
+                <p>Launcher estilo MobileSA — Exclusivo para LISBOA ROLEPLAY</p>
+                <p id="versaoTexto">Versão 1.0.0</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal Configurações -->
+    <div id="modalConfig" class="modal escondido">
+        <div class="conteudo-modal">
+            <span class="fechar">&times;</span>
+            <h2>⚙️ Configurações de Desempenho</h2>
+            
+            <div class="opcao-config">
+                <label>Perfil do dispositivo:</label>
+                <select id="selecionarPerfil">
+                    <option value="celular_fraco">📱 Celular Fraco (30 FPS)</option>
+                    <option value="celular_medio">📱 Celular Médio (45 FPS)</option>
+                    <option value="celular_forte">📱 Celular Forte (60 FPS)</option>
+                    <option value="pc_fraco">💻 PC Fraco (60 FPS)</option>
+                    <option value="pc_forte">🖥️ PC Forte (144 FPS)</option>
+                </select>
+            </div>
+
+            <div class="opcao-config">
+                <label>Resolução:</label>
+                <select id="resolucao">
+                    <option value="auto">Automático</option>
+                    <option value="720x480">720x480</option>
+                    <option value="960x540">960x540</option>
+                    <option value="1280x720">1280x720</option>
+                    <option value="1920x1080">1920x1080</option>
+                </select>
+            </div>
+
+            <div class="opcao-config">
+                <label>Distância de visão:</label>
+                <input type="range" id="visaoDistancia" min="30" max="250" value="80">
+                <span id="valorVisao">80</span>
+            </div>
+
+            <div class="opcao-config">
+                <label>Modo de economia de bateria:</label>
+                <input type="checkbox" id="economiaBateria">
+            </div>
+
+            <button class="botao-salvar" id="salvarConfig">💾 Salvar</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

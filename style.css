@@ -1,0 +1,361 @@
+/* =================================
+   LAUNCHER LISBOA ROLEPLAY
+   Estilo: MobileSA | Leve e rápido
+   ================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+    --fundo-escuro: #121217;
+    --fundo-cartao: #1e1e28;
+    --destaque: #d4a017;
+    --destaque-escuro: #b8860b;
+    --sucesso: #28c745;
+    --erro: #e53935;
+    --texto: #ffffff;
+    --texto-claro: #b0b0c0;
+    --borda: #2a2a38;
+    --sombra: rgba(0,0,0,0.4);
+}
+
+body, html {
+    height: 100%;
+    overflow: hidden;
+    background: var(--fundo-escuro);
+    color: var(--texto);
+}
+
+.escondido { display: none !important; }
+
+/* ---- TELA DE CARREGAMENTO ---- */
+#telaCarregamento {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #1a1a24, #121217);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.caixa-carregamento {
+    text-align: center;
+    padding: 40px;
+}
+
+.logo-carregamento {
+    width: 100px;
+    height: 100px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.caixa-carregamento h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--destaque);
+}
+
+.caixa-carregamento p {
+    font-size: 14px;
+    color: var(--texto-claro);
+    margin-bottom: 20px;
+}
+
+.barra-fundo {
+    width: 250px;
+    height: 8px;
+    background: var(--fundo-cartao);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 auto 8px;
+}
+
+.barra-progresso {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--destaque), var(--destaque-escuro));
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+#textoProgresso {
+    font-size: 12px;
+    color: var(--texto-claro);
+}
+
+/* ---- TELA PRINCIPAL ---- */
+#telaPrincipal {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.fundo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('assets/fundo.jpg') center/cover no-repeat;
+    opacity: 0.25;
+    filter: blur(3px);
+}
+
+.sobrepor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(18,18,23,0.7), rgba(18,18,23,0.95));
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 20px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 0;
+    margin-bottom: 10px;
+}
+
+.logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px var(--sombra);
+}
+
+.info-servidor h1 {
+    font-size: 18px;
+    color: var(--destaque);
+}
+
+.status-linha {
+    font-size: 12px;
+    color: var(--texto-claro);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.ponto.verde { background: var(--sucesso); box-shadow: 0 0 6px var(--sucesso); }
+.ponto.vermelho { background: var(--erro); }
+
+/* Conteúdo */
+.conteudo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Cartão Jogar */
+.cartao-jogar {
+    background: var(--fundo-cartao);
+    border-radius: 16px;
+    padding: 25px 20px;
+    text-align: center;
+    border: 1px solid var(--borda);
+    box-shadow: 0 4px 15px var(--sombra);
+}
+
+.botao-jogar {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--destaque), var(--destaque-escuro));
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.botao-jogar:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(212, 160, 23, 0.35);
+}
+
+.botao-jogar:active { transform: scale(0.98); }
+
+.ip-exibido {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--texto-claro);
+}
+
+/* Grade Opções */
+.grade-opcoes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.botao-opcao {
+    background: var(--fundo-cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 18px 10px;
+    color: var(--texto);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.botao-opcao:hover {
+    border-color: var(--destaque);
+    background: #252533;
+}
+
+.botao-opcao .icone { font-size: 22px; }
+.botao-opcao span:nth-child(2) { font-size: 13px; }
+
+/* Cartão Informações */
+.cartao-informacoes {
+    background: var(--fundo-cartao);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--borda);
+}
+
+.cartao-informacoes h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--destaque);
+}
+
+.cartao-informacoes p {
+    font-size: 13px;
+    color: var(--texto-claro);
+    line-height: 1.5;
+}
+
+.cartao-informacoes small {
+    font-size: 11px;
+    color: #777;
+    margin-top: 6px;
+    display: inline-block;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.conteudo-modal {
+    background: var(--fundo-cartao);
+    border-radius: 16px;
+    padding: 24px;
+    width: 90%;
+    max-width: 380px;
+    border: 1px solid var(--borda);
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.fechar {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--texto-claro);
+}
+
+.conteudo-modal h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--destaque);
+}
+
+.opcao-config {
+    margin-bottom: 16px;
+}
+
+.opcao-config label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--texto-claro);
+}
+
+.opcao-config select,
+.opcao-config input[type="range"] {
+    width: 100%;
+    padding: 8px;
+    background: var(--fundo-escuro);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    color: var(--texto);
+}
+
+.botao-salvar {
+    width: 100%;
+    padding: 12px;
+    background: var(--destaque);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #000;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Rodapé */
+.rodape {
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    color: #555;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .container { padding: 12px; }
+    .botao-jogar { font-size: 16px; padding: 14px; }
+}
